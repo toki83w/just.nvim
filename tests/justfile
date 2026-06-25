@@ -1,0 +1,29 @@
+build:
+    echo "building..." && sleep 1 && echo "done"
+
+deploy FOLDER:
+    mkdir -p {{FOLDER}} && echo "deployed to {{FOLDER}}"
+
+run TESTS FW:
+    echo "running {{TESTS}} on framework {{FW}}"
+
+greet NAME GREETING:
+    echo "{{GREETING}}, {{NAME}}!"
+
+clean:
+    echo "cleaning..." && rm -rf /tmp/just-demo && echo "clean"
+
+publish CRATE VERSION REGISTRY:
+    echo "publishing {{CRATE}} v{{VERSION}} to {{REGISTRY}}"
+
+lint:
+    echo "linting..." && find . -name "*.lua" | wc -l && echo "files checked"
+
+test FILTER:
+    echo "running tests matching '{{FILTER}}'"
+
+reboot HOST USER PORT:
+    echo "would ssh {{USER}}@{{HOST}}:{{PORT}} and reboot (not really)"
+
+count FROM TO STEP:
+    seq {{FROM}} {{STEP}} {{TO}}
